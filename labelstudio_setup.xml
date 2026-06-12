@@ -1,0 +1,37 @@
+<View>
+  <Header value="Etiquetado de registros fotográficos de Espeletia" />
+
+  <Image
+    name="image"
+    value="$image"
+    zoomControl="true"
+    rotateControl="true"
+    brightnessControl="true"
+    maxWidth="100%" />
+
+  <EllipseLabels name="pot_ellipse" toName="image" showInline="true">
+    <Label value="Matera" background="#D63B18" />
+  </EllipseLabels>
+
+  <PolygonLabels name="plant_polygon" toName="image" showInline="true">
+    <Label value="Planta" background="#181BD6" />
+  </PolygonLabels>
+
+  <TextArea
+    name="collection_id"
+    toName="image"
+    editable="true"
+    perRegion="true"
+	displayMode="region-list"
+    rows="1"
+    placeholder="No.Coleccion" />
+
+  <TextArea
+    name="bed_position"
+    toName="image"
+    editable="true"
+    perRegion="true"
+    displayMode="region-list"
+    rows="1"
+    placeholder="Bd-F-C" />
+</View>
