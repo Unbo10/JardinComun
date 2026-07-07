@@ -1,6 +1,4 @@
 """
-python partition.py --images ./images --labels ./labels --work ./datasets
-
 partition.py — Preparación de datos y particiones para JardínComún.
 
 Segmentación de instancias (plantas y materas) con Ultralytics YOLO.
@@ -70,16 +68,38 @@ def parse_filename(path: Path) -> Sample | None:
 
 def scan_images(images_dir: Path) -> dict[int, list[Sample]]:
     """Devuelve {terraza: [Sample, ...]} ordenado cronológicamente (por num)."""
+    images_dir = Path(images_dir)
+    if not images_dir.exists():
+        raise SystemExit(f"[error] la carpeta de imágenes no existe: {images_dir.resolve()}")
+
     by_terrace: dict[int, list[Sample]] = defaultdict(list)
-    for p in sorted(Path(images_dir).rglob("*")):
-        if p.suffix.lower() in IMG_EXTS:
-            s = parse_filename(p)
-            if s is None:
-                print(f"[aviso] nombre no reconocido, se ignora: {p.name}")
-                continue
-            by_terrace[s.terrace].append(s)
+    seen_files = 0
+    bad_name: list[str] = []
+    for p in sorted(images_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        seen_files += 1
+        if p.suffix.lower() not in IMG_EXTS:
+            continue
+        s = parse_filename(p)
+        if s is None:
+            bad_name.append(p.name)
+            continue
+        by_terrace[s.terrace].append(s)
     for t in by_terrace:
         by_terrace[t].sort(key=lambda s: s.num)
+
+    if not by_terrace:
+        print(f"[error] 0 imágenes reconocidas en {images_dir.resolve()}")
+        print(f"        archivos encontrados en la carpeta: {seen_files}")
+        if bad_name:
+            print("        tienen extensión de imagen pero el nombre no encaja, p.ej.:")
+            for n in bad_name[:5]:
+                print("           ", n)
+            print("        esperado: <num>-ST<terraza>_<fecha>.jpg   (p.ej. 1-ST5_Sep_1-5_2025.JPG)")
+        else:
+            print("        ningún .jpg/.jpeg/.png en la carpeta")
+            print("        ¿otra extensión (.tif, .tiff) o la carpeta equivocada?")
     return dict(sorted(by_terrace.items()))
 
 
@@ -202,6 +222,7 @@ def materialize(split_map: dict[str, list[Sample]], out_dir: Path,
 
 def write_data_yaml(out_dir: Path, names=CLASS_NAMES, has_test: bool = False) -> Path:
     out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     lines = [f"path: {out_dir.resolve()}", "train: images/train", "val: images/val"]
     if has_test:
         lines.append("test: images/test")
@@ -299,6 +320,8 @@ def main():
     args = ap.parse_args()
 
     by_terrace = scan_images(args.images)
+    if not by_terrace:
+        raise SystemExit("Abortado: no hay imágenes que particionar (ver el mensaje de arriba).")
     print("Terrazas encontradas:")
     for t, s in by_terrace.items():
         print(f"  ST-{t}: {len(s)} imágenes  ({s[0].date} … {s[-1].date})")

@@ -1,0 +1,6 @@
+path: C:\Users\User\Documents\ProyectoJardinComun\JardinComun\Parser\datasets\obj1_forward\fold_4
+train: images/train
+val: images/val
+names:
+  0: plant
+  1: pot

@@ -1,0 +1,5 @@
+names:
+  0: Planta
+  1: Matera
+path: .
+train: train.txt

@@ -1,0 +1,7 @@
+path: C:\Users\User\Documents\ProyectoJardinComun\JardinComun\Parser\datasets\obj2_loto\held_ST1
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: plant
+  1: pot
