@@ -1,4 +1,4 @@
-path: C:\Users\User\Documents\ProyectoJardinComun\JardinComun\Parser\datasets\obj1_forward\fold_4
+path: C:\Users\juans\OneDrive\Documents\MatesML\JardinComun\Parser\datasets\obj1_forward\fold_4
 train: images/train
 val: images/val
 names:

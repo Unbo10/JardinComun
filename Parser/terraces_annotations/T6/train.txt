@@ -1,6 +1,0 @@
-data/images/train/1-ST6_Sep_1-5_2025.jpg
-data/images/train/2-ST6_Sep_15-19_2025.jpg
-data/images/train/3-ST6_Sep_29-Oct_3_2025.jpg
-data/images/train/4-ST6_Oct_14-16_2025.jpg
-data/images/train/5-ST6_Oct_27-31_2025.jpg
-data/images/train/6-ST6_Nov_10-14_2025.jpg
