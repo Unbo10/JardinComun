@@ -1,5 +1,7 @@
 # Instance segmentation and time-tracking *frailejones* seedlings
 
+> The paper can be found in the repository [here](Instance%20segmentation%20and%20time-tracking%20of%20frailejones'%20seedlings_compressed.pdf)
+
 ## `jc` lib dependencies
 dependencies = [
     "numpy>=2.4.6",
@@ -28,5 +30,3 @@ Add `jc/train_stardist.py` and `jc/eval_stardist_model.py` to fine-tune a pre-tr
 ### SAM2
 
 Install it pointing the tmp/ directory somewhere diferent than the tmp/ partition (in case it is too small, e.g., 5GB weren't enough).
-
-> Idea: Report use of SAM2 to annotate the leaves directly, i.e., the minimum non-convex polygon that bets fits each seedling (predictions without convex hull).
