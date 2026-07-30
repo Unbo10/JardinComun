@@ -1,0 +1,4 @@
+[submodule "common-garden"]
+	path = common-garden
+	url = https://github.com/jsruedase/Common-Garden.git
+	branch = main
