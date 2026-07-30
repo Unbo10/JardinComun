@@ -1,12 +1,16 @@
 #*Venvs
-.venv/
+.venv*/
 
 #*Codex
 .agents/
 .codex/
 
+#*Claude
+.claude/settings.local.json
+
 #*Annotations
 annotations/
+temp_annotations/
 
 #*cvat/json
 cvat/
@@ -18,3 +22,32 @@ data/
 
 #*Docs
 *.docx
+
+#*Third-party repos
+ellipse-rcnn/
+sam2/
+
+#*Models & training artifacts
+models/
+checkpoints/
+lightning_logs/
+*.h5
+*.pt
+*.pth
+*.db
+
+#*Outputs
+ida_output/
+
+#*Libs
+*.egg-info
+*__pycache__/
+*.py[cod]
+build/
+dist/
+
+#*Notebooks
+.ipynb_checkpoints/
+
+#*VSCode
+.vscode/

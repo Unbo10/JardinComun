@@ -6,16 +6,16 @@ from scipy.spatial import ConvexHull
 
 
 class PP:
-    def __init__(self, colection_id: str, slot_id: str, original_width: int, original_height: int):
-        self.colection_id = colection_id
+    def __init__(self, collection_id: str, slot_id: str, original_width: int, original_height: int):
+        self.collection_id = collection_id
         self.slot_id = slot_id
         self.original_width = original_width
         self.original_height = original_height
 
 
 class Plant(PP):
-    def __init__(self, figure_dict: dict, colection_id: str, slot_id: str):
-        super().__init__(colection_id, slot_id, figure_dict['original_width'], figure_dict['original_height'])
+    def __init__(self, figure_dict: dict, collection_id: str, slot_id: str):
+        super().__init__(collection_id, slot_id, figure_dict['original_width'], figure_dict['original_height'])
         self.vertices: list[tuple] = [tuple(point_pair) for point_pair in figure_dict['value']['points']]
 
     # ── private helpers ──────────────────────────────────────────────────────
@@ -133,7 +133,7 @@ class Plant(PP):
 
         fig = plt.figure(figsize=(16, 10), facecolor=DARK)
         fig.suptitle(
-            f"Plant mask · {self.colection_id} / {self.slot_id}",
+            f"Plant mask · {self.collection_id} / {self.slot_id}",
             color=TEXT, fontsize=14, fontweight="bold", y=0.98
         )
 
@@ -679,8 +679,8 @@ def _plot_population(per_plant, pop_stats, centroids,
 # ════════════════════════════════════════════════════════════════════════════
 
 class Pot(PP):
-    def __init__(self, figure_dict: dict, colection_id: str, slot_id: str):
-        super().__init__(colection_id, slot_id,
+    def __init__(self, figure_dict: dict, collection_id: str, slot_id: str):
+        super().__init__(collection_id, slot_id,
                          figure_dict['original_width'],
                          figure_dict['original_height'])
         value: dict = figure_dict['value']
@@ -765,7 +765,7 @@ class Pot(PP):
 
         fig = plt.figure(figsize=(14, 8), facecolor=DARK)
         fig.suptitle(
-            f"Pot  ·  {self.colection_id} / {self.slot_id}",
+            f"Pot  ·  {self.collection_id} / {self.slot_id}",
             color=TEXT, fontsize=13, fontweight="bold", y=0.99
         )
 

@@ -16,6 +16,10 @@
   <PolygonLabels name="plant_polygon" toName="image" showInline="true">
     <Label value="Planta" background="#181BD6" />
   </PolygonLabels>
+  
+  <KeyPointLabels name="reference_point" toName="image">
+    <Label value="Punto de referencia" background="#F835CE" />
+  </KeyPointLabels>
 
   <TextArea
     name="collection_id"

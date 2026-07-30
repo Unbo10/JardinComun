@@ -26,9 +26,9 @@ def _match_by_collection(plants: list, pots: list) -> dict:
     pot_groups   = defaultdict(list)
 
     for p in plants:
-        plant_groups[p.colection_id].append(p)
+        plant_groups[p.collection_id].append(p)
     for p in pots:
-        pot_groups[p.colection_id].append(p)
+        pot_groups[p.collection_id].append(p)
 
     all_collection_ids = set(plant_groups) | set(pot_groups)
 
